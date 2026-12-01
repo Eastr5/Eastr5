@@ -19,7 +19,7 @@
 
 **几个从零搭的项目**
 
-- [**FinRoleRAG（金融 RAG 评测与诊断）**](https://github.com/Eastr5/FinRoleRAG) — 针对担保、保理、信用证等金融问答里模型容易把“谁对谁负责”说反的问题，搭了闭卷对比评测和按需路由实验；跨三家模型实测发现盲目上复杂图检索反而更容易串台出错，落地更适合“精准最小检索 + 按需路由 + 业务方向质检”。
+- [**FinRoleRAG（金融场景 RAG 落地探索）**](https://github.com/Eastr5/FinRoleRAG) — 围绕担保、保理、信用证问答里相似合同串台、权责说反和简单题被复杂检索带偏的问题，对比了普通 RAG、图谱检索与意图路由等 15 套方案，最终用“精简检索 + 规则前置路由分流 + 业务方向质检”做稳落地效果。
 - **ChatBI（Text2SQL）** — 没继续卷提示词，加了业务元数据字典、动态 Few-Shot 和 AST 校验三层兜底。
 - **UGC 情感挖掘** — 把静态分类改成滑动时间窗口预警，自己定了 CPIV / VPV 指标去对齐运营动作。
 - **销售预测与库存预警** — 换用 WRMSSE 替代常规误差指标，同时约束断货和滞销两类风险。
@@ -60,7 +60,7 @@ I keep notes from working with AI on my [personal site](https://eastr5.github.io
 
 **Self-built projects**
 
-- [**FinRoleRAG (Financial RAG Eval & Diagnosis)**](https://github.com/Eastr5/FinRoleRAG) — Built a closed-book eval and query-routing testbed for financial multi-party QA (guarantees, factoring, letters of credit) where LLMs often invert rights and obligations. Cross-model tests across three model families showed generic graph retrieval actually increases cross-contract mix-ups, pointing toward minimal targeted retrieval, on-demand routing, and direction-sensitive evaluation.
+- [**FinRoleRAG (Financial RAG Practice)**](https://github.com/Eastr5/FinRoleRAG) — Explored RAG architectures for financial contract QA (guarantees, factoring, letters of credit) to tackle cross-contract mix-ups and inverted obligations; compared 15 retrieval and routing setups across three model families and converged on minimal targeted retrieval, rule-first query routing, and direction-aware QA checks.
 - **ChatBI (Text2SQL)** — Instead of tuning prompts endlessly, added a three-layer guard: business metadata dictionary, dynamic few-shot retrieval and AST validation.
 - **UGC sentiment mining** — Turned static review classification into a sliding-window alert and designed CPIV / VPV metrics tied to operator actions.
 - **Sales forecasting & stockout alert** — Replaced generic error metrics with WRMSSE so optimization tracks both stockout and overstock financial risk.
