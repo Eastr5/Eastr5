@@ -19,7 +19,7 @@
 
 **几个从零搭的项目**
 
-- [**FinRoleRAG（金融场景 RAG 落地探索）**](https://github.com/Eastr5/FinRoleRAG) — 围绕担保、保理、信用证问答里相似合同串台、权责说反和简单题被复杂检索带偏的问题，对比了普通 RAG、图谱检索与意图路由等 15 套方案，最终用“精简检索 + 规则前置路由分流 + 业务方向质检”做稳落地效果。
+- [**FinRoleRAG（金融合同 RAG 检索与防错实践）**](https://github.com/Eastr5/FinRoleRAG) — 在含 510 条 CUAD / ContractNLI 真实条款的 1,000 条金融合同库中，以 BM25+向量 RRF + BGE-Reranker 为强基线，用零 LLM 裁判多维确定性评测定位出重排器在具名多方合同上的“主体失明”问题，并提出“主体元数据前置隔离 + 行业规则兜底”双通道重排（具名合同 Recall@1 38.2% → 59.1%、Recall@5 达 93.6%、全集是非极性准确率 86.3% → 92.2%）；前序亦跨三模型对比 15 套闭卷策略证伪重型图谱副作用。
 - [**债券违约预警实践（bond-default-financial-baseline）**](https://github.com/Eastr5/bond-default-financial-baseline) — 在 0.21% 极端不平衡跨期违约场景下，用 13 项财报指标与严格跨年防泄漏协议对比 RandomForest、MLP 与财务相似图 GraphSAGE，验证树模型在跨期稳定性与头部预警（Top 5% 捕获 58.8% 违约）上大幅优于浅层财务相似图。
 - **ChatBI（Text2SQL）** — 没继续卷提示词，加了业务元数据字典、动态 Few-Shot 和 AST 校验三层兜底。
 - **UGC 情感挖掘** — 把静态分类改成滑动时间窗口预警，自己定了 CPIV / VPV 指标去对齐运营动作。
@@ -61,7 +61,7 @@ I keep notes from working with AI on my [personal site](https://eastr5.github.io
 
 **Self-built projects**
 
-- [**FinRoleRAG (Financial RAG Practice)**](https://github.com/Eastr5/FinRoleRAG) — Explored RAG architectures for financial contract QA (guarantees, factoring, letters of credit) to tackle cross-contract mix-ups and inverted obligations; compared 15 retrieval and routing setups across three model families and converged on minimal targeted retrieval, rule-first query routing, and direction-aware QA checks.
+- [**FinRoleRAG (Financial Contract RAG & Rerank Practice)**](https://github.com/Eastr5/FinRoleRAG) — Built a 1,000-chunk financial contract corpus (with 510 real CUAD/ContractNLI clauses) and audited an industry hybrid+rerank baseline (BM25+Vector RRF + BGE-Reranker) with zero-LLM-judge deterministic metrics; diagnosed cross-encoder entity blindness on named multi-party contracts and introduced dual-channel entity-scoped reranking (named-contract Recall@1 38.2% → 59.1%, Recall@5 93.6%, polarity accuracy 86.3% → 92.2%), complementing earlier 15-strategy closed-book ablations across three model families.
 - [**Bond Default Early Warning (bond-default-financial-baseline)**](https://github.com/Eastr5/bond-default-financial-baseline) — Benchmarked RandomForest, MLP, and a financial similarity GraphSAGE under strict temporal anti-leakage splits (0.21% test default rate, 13 financial ratios); showed the tree baseline far outperforms shallow financial-KNN graph propagation out-of-time (AUC 0.866, capturing 58.8% of defaults in Top 5%).
 - **ChatBI (Text2SQL)** — Instead of tuning prompts endlessly, added a three-layer guard: business metadata dictionary, dynamic few-shot retrieval and AST validation.
 - **UGC sentiment mining** — Turned static review classification into a sliding-window alert and designed CPIV / VPV metrics tied to operator actions.
