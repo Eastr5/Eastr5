@@ -14,7 +14,7 @@
 **AVIA（AviaGames）· AI 中台实习，算法产品经理（2026.04 – 07，海外投放）**
 
 - **VIP 人群标签**：把美、德市场 VIP 客服的召回需求拆成触达时段、活跃度下降、流失风险三类标签，写 PRD 并组织业务、算法、数据三方对齐；触达时段标签已交付，覆盖百万级用户记录。首版 VIP 覆盖率仅 63%，查明未覆盖者 88.5% 是一年以上未登录账号，推动重定人群池；高低等级 VIP 平均沉默天数相差约 8.5 倍，改用个人历史基线替代统一阈值，定稿 VIP 未来 7 天流失预测方案。
-- **一键创编 Agent**：从 Dify 原型起步，对比单次调用、ReAct 等方案，结合当时的模型稳定性把主流程留在后端、AI 缩成原子工具，定为基于 A2A 的「调度 Agent + 业务专家 Agent」架构并参与 FastAPI 迁移；梳理 28 个问题 ID 和 17 维素材标签，打通「读账户数据 → 诊断 → 9 项创编参数 → 广告创建预览」，自动下发停在 Payload 预览与 mock 阶段。
+- **一键创编 Agent**：从 Dify 原型起步，对比单次调用、ReAct 等方案，结合当时的模型稳定性把主流程留在后端、AI 缩成原子工具，定为多 Agent 工作流编排的「调度 Agent + 业务专家 Agent」架构并参与 FastAPI 迁移；梳理 28 个问题 ID 和 17 维素材标签，打通「读账户数据 → 诊断 → 9 项创编参数 → 广告创建预览」，自动下发停在 Payload 预览与 mock 阶段。
 - 做过覆盖 9 款产品、40 周数据的回本模型归因（大预算产品基本达标，中小预算明显偏弱），整理了五层归因框架和参考 SQL 给数科同学。
 - 拉着算法、产品和数据共建了 L1–L3 用户行为标签与互斥规则，用在海外用户的身份核验和风控场景里。
 
@@ -58,7 +58,7 @@ I keep notes from working with AI on my [personal site](https://eastr5.github.io
 **AVIA (AviaGames) · AI platform team, algorithm product manager intern (Apr – Jul 2026, overseas user acquisition)**
 
 - **VIP user tags**: Broke VIP customer-service recall needs for the US and German markets into three tags (best contact time, declining activity, churn risk), wrote the PRD and aligned business, algorithm and data teams; the contact-time tag shipped across millions of user records. The first VIP release covered only 63%; 88.5% of the missing users had been inactive for over a year, so the target population was redefined rather than patched. Quiet spells differ about 8.5x between high and low VIP tiers, so a uniform churn threshold was replaced with per-user activity baselines, and the 7-day VIP churn prediction design was finalized.
-- **Creative Agent**: Starting from a Dify prototype and comparing single-call and ReAct designs, kept the main flow in the backend and reduced AI to atomic tools given model stability at the time, settling on an A2A dispatcher plus business expert agents and joining the FastAPI migration. Defined 28 problem IDs and a 17-dimension creative tag system; the chain from account data to diagnosis, 9 creative parameters and ad-creation preview works end to end, while automated delivery stops at payload preview and mock stage.
+- **Creative Agent**: Starting from a Dify prototype and comparing single-call and ReAct designs, kept the main flow in the backend and reduced AI to atomic tools given model stability at the time, settling on a multi-agent workflow orchestration (dispatcher plus business expert agents) and joining the FastAPI migration. Defined 28 problem IDs and a 17-dimension creative tag system; the chain from account data to diagnosis, 9 creative parameters and ad-creation preview works end to end, while automated delivery stops at payload preview and mock stage.
 - Ran a payback model attribution study across 9 products and 40 weeks (large-budget products largely on target, smaller ones clearly weaker), delivering a five-layer attribution framework and reference SQL to the data science team.
 - Co-designed an L1–L3 user behavioral tagging hierarchy and mutual-exclusion rules with algorithm, product and data colleagues for identity verification and risk scenarios.
 
